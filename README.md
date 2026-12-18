@@ -23,7 +23,7 @@ Android 原生系统支持 SLAAC（无状态自动配置）及较新版本引入
 ```text
 .
 ├── META-INF/                   # Magisk/KSU/APatch 安装入口
-├── src/                        # odhcp6c 源码、NDK 适配层、libdhcp6c_shim.so 源码与 Makefile
+├── src/                        # odhcp6c 上游子模块、NDK 适配层、libdhcp6c_shim.so 源码与 Makefile
 ├── dhcpv6/
 │   ├── bin/
 │   │   ├── odhcp6c             # OpenWrt odhcp6c Android arm64 客户端
@@ -45,6 +45,9 @@ Android 原生系统支持 SLAAC（无状态自动配置）及较新版本引入
 2. **编译、打包与刷入**：
    - 可直接下载 Release ZIP 包，或在仓库根目录执行以下命令从源码编译并打包：
      ```bash
+     # 初始化 odhcp6c 上游子模块（如未使用 git clone --recursive）
+     git submodule update --init --recursive
+
      # 使用 Android NDK 编译 odhcp6c 与 libdhcp6c_shim.so
      make -C src clean && make -C src
 
@@ -89,5 +92,5 @@ ip -6 addr show dev wlan0
 
 ## 上游与许可
 
-- **DHCPv6 客户端上游**：[openwrt/odhcp6c](https://github.com/openwrt/odhcp6c)（commit `10a52220aec9d45803518d8cc4d63e552484ed61`，[GPL-2.0](src/odhcp6c/COPYING)）
+- **DHCPv6 客户端上游**：[openwrt/odhcp6c](https://github.com/openwrt/odhcp6c)（commit `3f071959ee2f03c5182ff84f35ae4f9a9843d74d`，[GPL-2.0](src/odhcp6c/COPYING)）
 - **模块脚本与 `libdhcp6c_shim.so`**：[LICENSE](LICENSE)（BSD 风格许可证）
